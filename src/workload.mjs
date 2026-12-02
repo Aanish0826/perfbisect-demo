@@ -1,5 +1,5 @@
 // PERFBISECT_DEMO_SLOWDOWN_KNOB: change 10 -> 13 to inject ~30% CPU slowdown
-export const WORKLOAD_PASSES = 10;
+export const WORKLOAD_PASSES = 13;
 const ARRAY_LENGTH = 20_000;
 
 function nextSeededInt(state) {
