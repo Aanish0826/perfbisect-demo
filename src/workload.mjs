@@ -1,5 +1,5 @@
 // PERFBISECT_DEMO_SLOWDOWN_KNOB: change 10 -> 13 to inject ~30% CPU slowdown
-export const WORKLOAD_PASSES = 10;
+export const WORKLOAD_PASSES = 13;
 const ARRAY_LENGTH = 20_000;
 
 function nextSeededInt(state) {
@@ -25,9 +25,10 @@ export function runWorkload() {
   let checksum = 0;
 
   for (let pass = 0; pass < WORKLOAD_PASSES; pass++) {
-    const copy = new Int32Array(template);
-    copy.sort();
-    checksum = (checksum + (copy[0] ?? 0) + (copy[copy.length - 1] ?? 0)) | 0;
+    // Harmless refactor: rename local array copy
+    const sortedCopy = new Int32Array(template);
+    sortedCopy.sort();
+    checksum = (checksum + (sortedCopy[0] ?? 0) + (sortedCopy[sortedCopy.length - 1] ?? 0)) | 0;
   }
 
   return checksum;
